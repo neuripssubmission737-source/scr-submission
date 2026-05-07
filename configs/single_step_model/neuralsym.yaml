@@ -1,0 +1,6 @@
+model_type: neuralsym
+model_dir: null
+default_num_results: 100 # num of samples to generate at each step
+num_augmentations: null # number of augmentations to apply to the starting material
+beam_size: null # beam size to use for the model
+use_cache: true

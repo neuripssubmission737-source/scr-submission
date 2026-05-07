@@ -1,0 +1,147 @@
+dataset:
+  # batch_sizes: [1024, 1024, 1024, 1024, 1024] # For 5 buckets (adjust as needed)
+  # val_batch_sizes: [1024, 1024, 1024, 1024, 1024] # [25, 19, 12, 6, 3]
+  batch_sizes: [1024, 1024, 1024, 1024, 1024]
+  val_batch_sizes: [1024, 1024, 1024, 1024, 1024]
+  dataset_name: 'uspto_50k'
+  fraction: 0.1
+  val_batch_size: 5
+  num_buckets: 5
+  num_workers: 7
+  prefetch_factor: 2
+  completion_lower_limit: 0.8
+  max_augmentations: 0
+  vocab_file: 'vocab_rsmiles_50k.txt'
+  val_file: 'val_no_overlap.csv'
+  train_file: 'train_no_overlap.csv'
+  test_file: 'test_no_overlap.csv'
+  data_dir: debug
+  train_fraction: 0.1
+  subset: null
+  val_fraction: 0.1
+  separator: '>>'
+  start_idx: 0
+  end_idx: 1
+  conditional_starting_material_column: 'most_sm'
+  subsample_ratio: 1.0
+  num_wrong_tokens: 2
+  only_augment_complete: false
+  starting_material_separator: '<unk>'
+  wrong_token_class: 11
+  augment_all_stages: true
+  sample_wrong_tokens: 'by_vocab'
+  augment_with_rootaligned_data: true
+  augmentation: 20
+  property_as_tensor: false
+  randomize_smiles: false
+  old_columns: false
+  training_dataset_output_dir: null
+  subsample_dataset_name: 'uspto50k'
+  subsample_reaction_type: 8
+  subsample_subset: 'val'
+  subsample_size_of_samples: 'val_200k'
+  subsample_rare_reaction_types: 3c4c7c8c9c10
+  subsample_save_combined_df: false
+
+canonicalize_product: true 
+unguided_only: true
+with_product: true
+debug_print_ground_truth_reactants: false
+starting_material_key: 'route_most_similar_starting_material'
+readjust_translations: false
+adjusted_score_weight: 1
+adjusted_original_score_weight: 1
+prediction_threshold: 0.7
+similarity_target: '' # main_target
+name: reaction_type 
+combine_renormalize: true
+true_property: 'classes'
+multi_step_classes: false
+target_class_index: -1
+eos_penalty: -10.
+as_regression: false
+experiment_name: 'reaction_type'
+checkpoint_path: 'checkpoint_10.pt'
+compute_min_max_scales: false
+use_min_max_scales: false
+similarity_type: ''
+with_starting_material: false
+with_reactants_as_starting_material: false
+enforce_starting_material_at_depth: null
+use_oracle_reaction_type_lookup: false
+
+predictor_type: neural_network
+
+onmt_checkpoint_path: ${oc.env:PROJECT_ROOT}/checkpoints/rsmiles_50k_checkpoints/USPTO_50K_PtoR.pt
+guidance_scale: 0.1
+n_candidates_to_evaluate: 10
+debug_classifier_scores: false
+are_scores_close_tolerance: 0.01
+are_scores_close_debug: false
+
+min_length_for_guidance: 5 # set based on the dataset of each task or as tunable parameter
+max_length_for_guidance: 500
+min_confidence_for_guidance: 0.01
+search_batch_size: 2048
+
+property: reaction_type
+normalize_prediction: false
+with_product_classifier: false
+product_classifier_checkpoint_path: null
+model:
+  hidden_dim: 128
+  num_heads: 4
+  num_layers: 4
+  dropout: 0.1
+  num_classes: 11
+  use_pretrained_weights: true
+  freeze_pretrained: true
+  pad_token_id: 1
+  binary_classifier: false
+
+
+train:
+  loss: ce
+  model_log_var: false
+  stratified_evaluation: false
+  classifier_evaluation: true
+  curriculum_learning: false
+  learning_rate: 1e-3
+  weight_decay: 1e-5
+  use_scheduler: false
+  weighted_loss: false
+  resume: false
+  resume_path: null
+  num_epochs: 500
+  eval_interval: 50
+  print_every: 1
+  scheduler: 'reduce_on_plateau'
+  label_smoothing: 0.
+  with_ranking_loss: false
+  old_predictor_checkpoint_path: null
+  with_old_predictor: false
+  top_k_negatives: 10
+  ranking_loss_type: 'margin'
+  ranking_loss_margin: 5.0
+  ranking_loss_margin_max: null
+  ranking_loss_logit_reg_weight: 0.0
+  ce_weight: 1.0
+  ranking_weight: 1.0
+  val_classes: '3c4c7c8c9c10'
+  use_ce_class_weights: false
+  
+eval:
+  checkpoint_path: 'checkpoint_10.pt'
+  property_weight: 25
+  original_score_weight: 1
+  reaction_type_weight: 1
+  tanimoto_weight: 1
+  with_ranking_loss: true
+  target_reaction_type: 8
+
+# Lookahead parameter selection (Algorithm 2)
+lookahead_enabled: false
+lookahead_candidate_scales: [0.0, 1.0, 1.5]
+lookahead_n_explore: 20
+lookahead_explore_num_augmentations: 20
+lookahead_scoring_function: "auto"   # "auto" | "tanimoto" | "reaction_type"

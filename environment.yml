@@ -1,0 +1,48 @@
+name: multiguide
+channels:
+  - conda-forge
+  - pytorch
+  - defaults
+dependencies:
+  - python=3.10
+  - rdkit
+  - numpy
+  - pandas
+  - scipy
+  - scikit-learn
+  - matplotlib
+  - networkx
+  - graphviz
+  - h5py
+  - tqdm
+  - requests
+  - pyyaml
+  - "setuptools<80"
+  - pip
+  - pip:
+    # Deep learning
+    # NOTE: torch 2.4.0 CPU can be installed with:
+    #   pip install torch==2.4.0 --index-url https://download.pytorch.org/whl/cpu
+    # For CUDA, use the appropriate index URL (e.g. .../cu124)
+    - torch==2.4.0
+    - pytorch-lightning==1.9.4
+    - torchmetrics
+    # NLP / Translation
+    - OpenNMT-py==2.2.0
+    - transformers
+    # Configuration
+    - hydra-core==1.3.2
+    - omegaconf
+    # Chemistry
+    - rdchiral
+    - rxn_insight
+    - rxnmapper
+    # Retrosynthesis
+    - syntheseus[chemformer,gln,graph2edits,local-retro,megan,mhnreact,retroknn,root-aligned]==0.6.0
+    # String / text similarity
+    - Levenshtein
+    - textdistance
+    # Utilities
+    - more-itertools
+    - faiss-cpu
+    - wandb

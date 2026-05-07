@@ -1,0 +1,7 @@
+model_type: retroknn
+model_dir: null # not sure which checkpoint to get
+default_num_results: 100 # num of samples to generate at each step
+filter_by_reaction_type: null # filter the templates by reaction type
+num_augmentations: null # number of augmentations to apply to the starting material
+beam_size: null # beam size to use for the model
+use_cache: true

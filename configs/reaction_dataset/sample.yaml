@@ -1,0 +1,12 @@
+name: sample
+data_dir: sample
+processed_dir: raw
+subset: test
+header: 0
+names: null
+start_idx: 0
+end_idx: 5
+filter_by_vocab: false
+similarity_type: tanimoto
+combination_weight: 1
+batch_size: 4

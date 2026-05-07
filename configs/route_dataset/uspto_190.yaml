@@ -1,0 +1,13 @@
+type: uspto_hard
+path: desp_data/uspto_190_targets.txt
+start_idx: 0
+end_idx: 190
+# paths to full routes
+route_dir: uspto_190_routes
+processed_dir: in_json
+subset: train
+route_idx: 0
+processed_reaction_file: reactions.csv
+processed_route_file: routes.json
+processed_route_dir: uspto_190/in_json
+processed_reaction_dir: uspto_190/processed

@@ -1,0 +1,15 @@
+model_type: rootaligned
+model_dir: rsmiles_full_no_overlap_checkpoints
+vocab_file: 'vocab_rsmiles_full.txt'
+default_num_results: 5 # num of samples to generate at each step
+num_augmentations: 20
+use_original_root_aligned: false
+checkpoint_full_path: null
+beam_size: 10 # NOTE: if changing this need to change it in onmt too
+n_classes: 0
+learning_rate: 0.001
+learning_rate_decay_step_size: 0.001
+learning_rate_decay_rate: 0.001
+optimizer_betas: [0.9, 0.999]
+filter_by_reaction_type: null
+use_cache: true

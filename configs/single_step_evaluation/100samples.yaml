@@ -1,0 +1,21 @@
+model_class: null
+data_dir: null
+forward_model_dir: null
+num_top_results: 100
+fold: DataFold.TEST
+batch_size: 16
+skip_repeats: true
+num_gpus: 0
+num_dataset_truncation: 1000
+print_idxs: [1, 3, 5, 10, 20, 50]
+include_results_modulo_stereo: false
+save_outputs: true
+include_predictions: true
+results_dir: null
+filestring: test
+back_translation_config: false
+back_translation_num_results: 100
+model_kwargs: null
+product_smi: null
+true_reactants: null
+rxn_class: -1

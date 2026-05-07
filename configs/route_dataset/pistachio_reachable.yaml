@@ -1,0 +1,14 @@
+type: pistachio_reachable
+path: desp_data/pistachio_reachable_targets.txt
+start_idx: 0
+end_idx: 150
+route_idx : 0
+route_dir: pistachio_reachable
+processed_dir: in_json
+subset: ''
+processed_reaction_file: ''
+processed_route_file: test_processed.json
+processed_route_dir: pistachio_reachable/in_json
+processed_reaction_dir: ''
+similarity_type: tanimoto
+combination_weight: 1

@@ -1,0 +1,20 @@
+defaults:
+  - general: default
+  - search: retro_star
+  - value_function: retro_star
+  - single_step_model: root_aligned
+  - classifier_guidance: reaction_type_rankinglosstrue
+  - reaction_dataset: uspto_50k
+  - route_dataset: uspto_190
+  - single_step_evaluation: 100samples
+  - multi_step_evaluation: route
+  - _self_
+
+# will turn this on in a bit
+# wandb:
+#   project: multidiff
+#   entity: null
+#   mode: enabled
+#   name: null
+#   resume_run_id: null
+#   train_run_id: null

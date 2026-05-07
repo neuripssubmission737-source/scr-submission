@@ -1,0 +1,10 @@
+experiment_name: 'default'
+experiment_params: 'default'
+experiment_group: 'default'
+seed: 191
+wandb:
+  mode: 'disabled'
+  project: 'multiguide'
+  entity: null
+  resume_run_id: null
+  name: null
