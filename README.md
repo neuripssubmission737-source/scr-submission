@@ -1,4 +1,4 @@
-# MultiGuide: Classifier-Guided Beam Search for Retrosynthesis
+# SCR: Classifier-Guided Beam Search for Retrosynthesis
 
 Anonymized code release accompanying the NeurIPS 2026 submission.
 
@@ -50,9 +50,11 @@ Datasets and pre-trained checkpoints are not bundled with this release. Configs 
 
 ## Repository layout
 
+The Python package is named `multiguide` for historical reasons; everything user-facing refers to the project as SCR.
+
 ```
-multiguide/
-├── multiguide/              # Python package
+scr-submission/
+├── multiguide/              # Python package (kept as-is)
 │   ├── dataset/             # SMILES batching, vocab, partial sequences
 │   ├── evaluation/          # Single- and multi-step metrics, LaTeX tables
 │   ├── onmt/                # Seq2seq model + classifier-guided beam search
@@ -62,7 +64,10 @@ multiguide/
 │   └── helpers.py
 ├── scripts/                 # Entry-point scripts
 ├── configs/                 # Hydra configurations
+├── tests/smoke.sh           # 30-second sanity check
+├── data/sample/             # 5-reaction fixture for the sample run
 ├── setup.py
 ├── environment.yml
-└── README.md
+├── README.md
+└── REPRODUCING.md
 ```
